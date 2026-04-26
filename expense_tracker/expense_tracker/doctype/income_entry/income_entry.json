@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "INC-.YYYY.-.#####",
+ "creation": "2026-04-22 13:39:31.487799",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "income_entry_section",
+  "income_date",
+  "income_category",
+  "payment_method",
+  "party",
+  "amount",
+  "remarks",
+  "status",
+  "column_break_anme",
+  "reference_no",
+  "created_by_user",
+  "monthly_summary",
+  "year",
+  "total_income",
+  "total_expense",
+  "net_profitloss"
+ ],
+ "fields": [
+  {
+   "fieldname": "income_entry_section",
+   "fieldtype": "Section Break",
+   "label": "Income Entry"
+  },
+  {
+   "fieldname": "income_date",
+   "fieldtype": "Date",
+   "label": "Income Date"
+  },
+  {
+   "fieldname": "income_category",
+   "fieldtype": "Link",
+   "label": "Income Category",
+   "options": "Income Category"
+  },
+  {
+   "fieldname": "payment_method",
+   "fieldtype": "Link",
+   "label": "Payment Method",
+   "options": "Payment Method"
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Link",
+   "label": "Party",
+   "options": "Party"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status"
+  },
+  {
+   "fieldname": "column_break_anme",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_no",
+   "fieldtype": "Data",
+   "label": "Reference No"
+  },
+  {
+   "fieldname": "created_by_user",
+   "fieldtype": "Link",
+   "label": "Created By User",
+   "options": "User"
+  },
+  {
+   "fieldname": "monthly_summary",
+   "fieldtype": "Select",
+   "label": "Monthly Summary",
+   "options": "Baisakh\nJestha\nAshadh\nShrawan\nBhadra\nAshwin\nKartik\nMangsir\nPoush\nMagh\nFalgun\nChaitra"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year"
+  },
+  {
+   "fieldname": "total_income",
+   "fieldtype": "Currency",
+   "label": "Total Income"
+  },
+  {
+   "fieldname": "total_expense",
+   "fieldtype": "Currency",
+   "label": "Total Expense"
+  },
+  {
+   "fieldname": "net_profitloss",
+   "fieldtype": "Currency",
+   "label": "Net Profit/Loss"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-04-22 13:51:05.098354",
+ "modified_by": "Administrator",
+ "module": "Expense Tracker",
+ "name": "Income Entry",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
