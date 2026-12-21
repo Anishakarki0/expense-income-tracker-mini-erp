@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "Field: category_name",
+ "autoname": "field:category_name",
  "creation": "2026-04-22 13:24:18.768772",
  "doctype": "DocType",
  "engine": "InnoDB",

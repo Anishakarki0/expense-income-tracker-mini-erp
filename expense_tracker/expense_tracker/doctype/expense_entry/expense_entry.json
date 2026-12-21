@@ -27,13 +27,16 @@
   {
    "fieldname": "expense_date",
    "fieldtype": "Date",
-   "label": "Expense Date"
+   "label": "Expense Date",
+   "reqd": 1,
+   "default": "Today"
   },
   {
    "fieldname": "expense_category",
    "fieldtype": "Link",
    "label": "Expense Category",
-   "options": "Expense Category"
+   "options": "Expense Category",
+   "reqd": 1
   },
   {
    "fieldname": "payment_method",
@@ -50,7 +53,8 @@
   {
    "fieldname": "amount",
    "fieldtype": "Currency",
-   "label": "Amount "
+   "label": "Amount ",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_shwn",
@@ -65,7 +69,9 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Draft\nPaid\nCancelled"
+   "options": "Draft\nPaid\nCancelled",
+   "reqd": 1,
+   "default": "Draft"
   },
   {
    "fieldname": "reference_no",
@@ -76,7 +82,9 @@
    "fieldname": "created_by_user",
    "fieldtype": "Link",
    "label": "Created By User",
-   "options": "User"
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "grid_page_length": 50,

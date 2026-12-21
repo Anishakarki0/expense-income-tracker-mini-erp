@@ -32,13 +32,16 @@
   {
    "fieldname": "income_date",
    "fieldtype": "Date",
-   "label": "Income Date"
+   "label": "Income Date",
+   "reqd": 1,
+   "default": "Today"
   },
   {
    "fieldname": "income_category",
    "fieldtype": "Link",
    "label": "Income Category",
-   "options": "Income Category"
+   "options": "Income Category",
+   "reqd": 1
   },
   {
    "fieldname": "payment_method",
@@ -55,7 +58,8 @@
   {
    "fieldname": "amount",
    "fieldtype": "Currency",
-   "label": "Amount"
+   "label": "Amount",
+   "reqd": 1
   },
   {
    "fieldname": "remarks",
@@ -65,7 +69,10 @@
   {
    "fieldname": "status",
    "fieldtype": "Select",
-   "label": "Status"
+   "label": "Status",
+   "reqd": 1,
+   "default": "Draft",
+   "options": "Draft\nReceived\nCancelled"
   },
   {
    "fieldname": "column_break_anme",
@@ -80,7 +87,9 @@
    "fieldname": "created_by_user",
    "fieldtype": "Link",
    "label": "Created By User",
-   "options": "User"
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "monthly_summary",

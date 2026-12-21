@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "Field: party_name",
+ "autoname": "field:party_name",
  "creation": "2026-04-22 13:29:47.454703",
  "doctype": "DocType",
  "engine": "InnoDB",
