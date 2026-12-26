@@ -57,7 +57,17 @@ app_license = "mit"
 # ----------
 
 # application home page (will override Website Settings)
-# home_page = "login"
+# Default financial workspace
+home_page = "finance"
+
+# Register the custom application entry point
+add_to_apps_screen = [
+    {
+        "name": "expense_tracker",
+        "title": "Expense Tracker",
+        "route": "/finance",
+    }
+]
 
 # website user home page (by Role)
 # role_home_page = {
