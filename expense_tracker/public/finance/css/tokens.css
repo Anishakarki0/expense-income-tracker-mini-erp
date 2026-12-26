@@ -1,0 +1,160 @@
+/* Expense Tracker - Premium Design System */
+
+:root {
+    color-scheme: light;
+
+    /* Brand */
+    --et-primary: #4f46e5;
+    --et-primary-hover: #4338ca;
+    --et-primary-soft: #eef2ff;
+    --et-primary-text: #4338ca;
+    --et-secondary: #a99bfa;
+
+    /* Sidebar */
+    --et-sidebar: #111827;
+    --et-sidebar-hover: #253047;
+    --et-sidebar-text: #d1d5db;
+    --et-sidebar-muted: #9ca3af;
+    --et-sidebar-active: #3730a3;
+
+    /* Surfaces */
+    --et-background: #f8fafc;
+    --et-surface: #ffffff;
+    --et-surface-secondary: #f8fafc;
+    --et-surface-hover: #f1f5f9;
+    --et-border: #e2e8f0;
+
+    /* Typography */
+    --et-text: #0f172a;
+    --et-text-secondary: #526079;
+    --et-text-muted: #65738b;
+
+    /* Financial colors */
+    --et-income: #047857;
+    --et-income-accent: #059669;
+    --et-income-soft: #ecfdf5;
+
+    --et-expense: #be123c;
+    --et-expense-accent: #e11d48;
+    --et-expense-soft: #fff1f2;
+
+    --et-warning: #92400e;
+    --et-warning-soft: #fffbeb;
+    --et-info: #1d4ed8;
+    --et-info-soft: #eff6ff;
+
+    /* Gradients */
+    --et-gradient-primary:
+        linear-gradient(115deg, #1e293b, #312e81);
+    --et-gradient-sidebar:
+        linear-gradient(180deg, #111827, #172033);
+
+    /* Typography system */
+    --et-font:
+        "Inter", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+
+    --et-font-xs: 12px;
+    --et-font-sm: 13px;
+    --et-font-base: 14px;
+    --et-font-md: 16px;
+    --et-font-lg: 18px;
+    --et-font-xl: 24px;
+    --et-font-2xl: 30px;
+    --et-font-3xl: 36px;
+
+    /* Spacing */
+    --et-space-1: 4px;
+    --et-space-2: 8px;
+    --et-space-3: 12px;
+    --et-space-4: 16px;
+    --et-space-5: 20px;
+    --et-space-6: 24px;
+    --et-space-8: 32px;
+    --et-space-10: 40px;
+    --et-space-12: 48px;
+
+    /* Corners */
+    --et-radius-sm: 6px;
+    --et-radius-md: 10px;
+    --et-radius-lg: 14px;
+    --et-radius-xl: 20px;
+    --et-radius-full: 999px;
+
+    /* Elevation */
+    --et-shadow-sm:
+        0 2px 6px rgba(16, 23, 47, 0.04);
+
+    --et-shadow-md:
+        0 6px 24px rgba(16, 23, 47, 0.08);
+
+    --et-shadow-lg:
+        0 16px 48px rgba(16, 23, 47, 0.14);
+
+    /* Layout */
+    --et-sidebar-width: 260px;
+    --et-sidebar-collapsed: 76px;
+    --et-topbar-height: 72px;
+    --et-content-max-width: 1600px;
+
+    /* Motion */
+    --et-transition-fast: 120ms ease;
+    --et-transition: 200ms ease;
+    --et-transition-slow: 300ms ease;
+
+    --et-focus-ring: 0 0 0 3px rgba(101, 88, 245, 0.30);
+}
+
+/* Dark theme */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --et-background: #0c1222;
+    --et-surface: #151e32;
+    --et-surface-secondary: #19243a;
+    --et-surface-hover: #22304a;
+    --et-border: #2c3852;
+
+    --et-text: #edf1fa;
+    --et-text-secondary: #b7c2d8;
+    --et-text-muted: #9aa8c2;
+
+    --et-primary: #a99bfa;
+    --et-primary-hover: #bcb1ff;
+    --et-primary-soft: #302a50;
+    --et-primary-text: #c5baff;
+
+    --et-income: #6ee7b7;
+    --et-income-accent: #34d399;
+    --et-income-soft: #12382f;
+
+    --et-expense: #fda4af;
+    --et-expense-accent: #fb7185;
+    --et-expense-soft: #422333;
+
+    --et-warning: #fcd34d;
+    --et-warning-soft: #3b301b;
+
+    --et-info: #93c5fd;
+    --et-info-soft: #1c3050;
+
+    --et-shadow-sm:
+        0 2px 6px rgba(0, 0, 0, 0.12);
+
+    --et-shadow-md:
+        0 6px 24px rgba(0, 0, 0, 0.20);
+
+    --et-shadow-lg:
+        0 16px 48px rgba(0, 0, 0, 0.30);
+}
+
+/* Respect user accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --et-transition-fast: 0ms;
+        --et-transition: 0ms;
+        --et-transition-slow: 0ms;
+    }
+}

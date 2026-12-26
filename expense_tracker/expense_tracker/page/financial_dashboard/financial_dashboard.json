@@ -1,0 +1,14 @@
+{
+ "doctype": "Page",
+ "name": "financial-dashboard",
+ "page_name": "financial-dashboard",
+ "title": "Financial Dashboard",
+ "module": "Expense Tracker",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ]
+}

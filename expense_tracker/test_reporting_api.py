@@ -35,6 +35,13 @@ class TestReportingAPI(unittest.TestCase):
 
         self.mock_frappe.throw.side_effect = raise_error
 
+        field_patcher = patch.object(
+            reporting_api, "require_fields"
+        )
+
+        self.mock_require_fields = field_patcher.start()
+        self.addCleanup(field_patcher.stop)
+
     def request(self, **kwargs):
         params = {
             "from_date": "2026-12-01",
@@ -75,6 +82,87 @@ class TestReportingAPI(unittest.TestCase):
                     self.request()
 
                 self.mock_frappe.get_list.assert_not_called()
+
+    def test_required_financial_fields(self):
+        self.request()
+
+        calls = self.mock_require_fields.call_args_list
+
+        self.assertEqual(len(calls), 2)
+
+        for call, kind in zip(
+            calls, ("income", "expense")
+        ):
+            self.assertEqual(
+                call.args[0],
+                kind.title() + " Entry",
+            )
+
+            self.assertEqual(
+                set(call.args[1]),
+                {
+                    "name",
+                    kind + "_date",
+                    kind + "_category",
+                    "amount",
+                    "status",
+                },
+            )
+
+            self.assertEqual(call.args[2], "read")
+
+    def test_restricted_financial_fields(self):
+        for kind in ("income", "expense"):
+            doctype = kind.title() + " Entry"
+
+            for field in (
+                "name",
+                kind + "_date",
+                kind + "_category",
+                "amount",
+                "status",
+            ):
+                with self.subTest(
+                    doctype=doctype, field=field
+                ):
+                    def authorize(
+                        dt, fields, permission
+                    ):
+                        if dt == doctype and field in fields:
+                            raise frappe.PermissionError(
+                                "Restricted financial field"
+                            )
+
+                    self.mock_require_fields.side_effect = (
+                        authorize
+                    )
+
+                    with self.assertRaises(
+                        frappe.PermissionError
+                    ):
+                        self.request()
+
+                    self.mock_frappe.get_list.assert_not_called()
+
+    def test_restricted_category_filter(self):
+        def authorize(dt, fields, permission):
+            if (
+                dt == "Expense Entry"
+                and "expense_category" in fields
+            ):
+                raise frappe.PermissionError(
+                    "Restricted category"
+                )
+
+        self.mock_require_fields.side_effect = authorize
+
+        with self.assertRaises(frappe.PermissionError):
+            self.request(
+                income_category="Salary",
+                expense_category="Food",
+            )
+
+        self.mock_frappe.get_list.assert_not_called()
 
     def test_invalid_date(self):
         with self.assertRaises(frappe.ValidationError):

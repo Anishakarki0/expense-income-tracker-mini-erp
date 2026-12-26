@@ -250,3 +250,26 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Expense Tracker application roles
+fixtures = [
+    {
+        "dt": "Role",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Expense Tracker Manager",
+                    "Expense Tracker User",
+                    "Expense Tracker Viewer",
+                ],
+            ]
+        ],
+    }
+]
+
+
+# Provision financial roles before DocType synchronization.
+before_install = "expense_tracker.role_setup.ensure_financial_roles"
+before_migrate = "expense_tracker.role_setup.ensure_financial_roles"

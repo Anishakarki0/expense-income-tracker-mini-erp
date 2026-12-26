@@ -9,7 +9,10 @@ from unittest.mock import Mock, patch
 
 import frappe
 
-from expense_tracker.transaction_validation import validate_transaction
+from expense_tracker.transaction_validation import (
+    validate_transaction,
+    validate_transaction_deletion,
+)
 
 
 class TestTransactionValidation(unittest.TestCase):
@@ -141,6 +144,15 @@ class TestTransactionValidation(unittest.TestCase):
                     payment_method="Cash",
                 )
 
+                doc.created_by_user = "Administrator"
+                doc.is_new.return_value = False
+                doc.get_doc_before_save.return_value = (
+                    SimpleNamespace(
+                        created_by_user="Administrator",
+                        status="Draft",
+                    )
+                )
+
                 validate_transaction(doc)
                 self.assertEqual(doc.status, status)
 
@@ -164,7 +176,7 @@ class TestTransactionValidation(unittest.TestCase):
 
                 doc.is_new.return_value = False
                 doc.get_doc_before_save.return_value = (
-                    SimpleNamespace(created_by_user="Administrator")
+                    SimpleNamespace(created_by_user="Administrator", status="Draft")
                 )
 
                 validate_transaction(doc)
@@ -180,7 +192,7 @@ class TestTransactionValidation(unittest.TestCase):
 
                 doc.is_new.return_value = False
                 doc.get_doc_before_save.return_value = (
-                    SimpleNamespace(created_by_user="Administrator")
+                    SimpleNamespace(created_by_user="Administrator", status="Draft")
                 )
 
                 with self.assertRaises(frappe.ValidationError):
@@ -194,3 +206,111 @@ class TestTransactionValidation(unittest.TestCase):
 
                 with self.assertRaises(frappe.ValidationError):
                     validate_transaction(doc)
+
+    def test_direct_finalized_creation_rejected(self):
+        for doctype, settled in (
+            ("Income Entry", "Received"),
+            ("Expense Entry", "Paid"),
+        ):
+            for status in (settled, "Cancelled"):
+                with self.subTest(doctype=doctype, status=status):
+                    doc = self.make_doc(
+                        doctype,
+                        status=status,
+                        payment_method="Cash",
+                    )
+
+                    with self.assertRaises(frappe.ValidationError):
+                        validate_transaction(doc)
+
+    def test_draft_cancellation_allowed(self):
+        for doctype in ("Income Entry", "Expense Entry"):
+            with self.subTest(doctype=doctype):
+                doc = self.make_doc(
+                    doctype,
+                    status="Cancelled",
+                    created_by_user="Administrator",
+                )
+
+                doc.is_new.return_value = False
+                doc.get_doc_before_save.return_value = (
+                    SimpleNamespace(
+                        status="Draft",
+                        created_by_user="Administrator",
+                    )
+                )
+
+                validate_transaction(doc)
+                self.assertEqual(doc.status, "Cancelled")
+
+    def test_finalized_modification_rejected(self):
+        for doctype, settled in (
+            ("Income Entry", "Received"),
+            ("Expense Entry", "Paid"),
+        ):
+            for status in (settled, "Cancelled"):
+                with self.subTest(doctype=doctype, status=status):
+                    doc = self.make_doc(
+                        doctype,
+                        status=status,
+                        amount=2500,
+                        payment_method="Cash",
+                        created_by_user="Administrator",
+                    )
+
+                    doc.is_new.return_value = False
+                    doc.get_doc_before_save.return_value = (
+                        SimpleNamespace(
+                            status=status,
+                            amount=1500,
+                            created_by_user="Administrator",
+                        )
+                    )
+
+                    with self.assertRaises(frappe.ValidationError):
+                        validate_transaction(doc)
+
+    def test_finalized_reopening_rejected(self):
+        for doctype, settled in (
+            ("Income Entry", "Received"),
+            ("Expense Entry", "Paid"),
+        ):
+            for status in (settled, "Cancelled"):
+                with self.subTest(doctype=doctype, status=status):
+                    doc = self.make_doc(
+                        doctype,
+                        status="Draft",
+                        created_by_user="Administrator",
+                    )
+
+                    doc.is_new.return_value = False
+                    doc.get_doc_before_save.return_value = (
+                        SimpleNamespace(
+                            status=status,
+                            created_by_user="Administrator",
+                        )
+                    )
+
+                    with self.assertRaises(frappe.ValidationError):
+                        validate_transaction(doc)
+
+    def test_draft_deletion_allowed(self):
+        for doctype in ("Income Entry", "Expense Entry"):
+            with self.subTest(doctype=doctype):
+                doc = self.make_doc(doctype)
+                validate_transaction_deletion(doc)
+
+    def test_finalized_deletion_rejected(self):
+        for doctype, settled in (
+            ("Income Entry", "Received"),
+            ("Expense Entry", "Paid"),
+        ):
+            for status in (settled, "Cancelled"):
+                with self.subTest(doctype=doctype, status=status):
+                    doc = self.make_doc(
+                        doctype,
+                        status=status,
+                    )
+
+                    with self.assertRaises(frappe.ValidationError):
+                        validate_transaction_deletion(doc)

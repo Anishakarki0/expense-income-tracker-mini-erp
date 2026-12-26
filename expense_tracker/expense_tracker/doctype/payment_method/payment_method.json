@@ -49,6 +49,27 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "role": "Expense Tracker Manager",
+   "permlevel": 0,
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "report": 1
+  },
+  {
+   "role": "Expense Tracker User",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Expense Tracker Viewer",
+   "permlevel": 0,
+   "read": 1,
+   "report": 1
   }
  ],
  "row_format": "Dynamic",

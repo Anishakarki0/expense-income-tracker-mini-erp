@@ -53,3 +53,33 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# Expense Tracker security exclusions
+.env.*
+!.env.example
+site_config.json
+common_site_config.json
+credentials*.json
+*service-account*.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+*.bak
+*.backup
+*backup*
+*_before_*
+*.csv
+*.xlsx
+*.xls
+*.log
+sites/
+private/
+backups/
+.pytest_cache/
+.coverage
+htmlcov/

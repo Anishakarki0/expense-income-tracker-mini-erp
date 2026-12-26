@@ -1,40 +1,42 @@
-### Expense Tracker
+# Expense & Income Tracker Mini ERP
 
-Expense and Income Tracker Mini ERP
+An independent financial management application built with
+Python, Frappe Framework, JavaScript and MariaDB.
 
-### Installation
+## Implemented Features
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- Income and expense transaction management
+- Financial validation and cash flow reporting
+- Permission-aware transaction and reporting APIs
+- Custom financial dashboard with monthly charts
+- Responsive layout with light and dark themes
+- Role-based and field-level access controls
+- Transaction history and lifecycle management
+- Concurrent update protection
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch version-16
-bench install-app expense_tracker
-```
+## Testing
 
-### Contributing
+Latest recorded local development results:
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+- 70 automated tests passed
+- 585 successful manual validation checks
 
-```bash
-cd apps/expense_tracker
-pre-commit install
-```
+Manual checks are recorded separately from automated tests.
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+## Technology Stack
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
-### CI
+Python 3.14+, Frappe v16, MariaDB, JavaScript, HTML and CSS.
 
-This app can use GitHub Actions for CI. The following workflows are configured:
+## Project Status
 
-- CI: Installs this app and runs unit tests on every push to `develop` branch.
-- Linters: Runs [Frappe Semgrep Rules](https://github.com/frappe/semgrep-rules) and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
+Active development. Custom transaction interfaces,
+fresh installation testing and production deployment
+remain pending.
 
+## Author
 
-### License
+Anisha Karki - Software Developer
 
-mit
+## License
+
+MIT

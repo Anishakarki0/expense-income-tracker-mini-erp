@@ -3,6 +3,10 @@
 import frappe
 from frappe import _
 
+from expense_tracker.field_permissions import (
+    require_fields,
+)
+
 from expense_tracker.reporting_engine import (
     calculate_summary,
     parse_date,
@@ -55,6 +59,23 @@ def get_financial_summary(
 
     income_category = normalize_category(income_category)
     expense_category = normalize_category(expense_category)
+
+    # Authorize both financial datasets before querying either.
+    for doctype, date_field, category_field in (
+        ("Income Entry", "income_date", "income_category"),
+        ("Expense Entry", "expense_date", "expense_category"),
+    ):
+        require_fields(
+            doctype,
+            {
+                "name",
+                date_field,
+                category_field,
+                "amount",
+                "status",
+            },
+            "read",
+        )
 
     currency = frappe.db.get_default("currency")
 

@@ -1,0 +1,26 @@
+[
+  {
+    "doctype": "Role",
+    "name": "Expense Tracker Manager",
+    "role_name": "Expense Tracker Manager",
+    "desk_access": 1,
+    "disabled": 0,
+    "is_custom": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "Expense Tracker User",
+    "role_name": "Expense Tracker User",
+    "desk_access": 1,
+    "disabled": 0,
+    "is_custom": 0
+  },
+  {
+    "doctype": "Role",
+    "name": "Expense Tracker Viewer",
+    "role_name": "Expense Tracker Viewer",
+    "desk_access": 1,
+    "disabled": 0,
+    "is_custom": 0
+  }
+]

@@ -1,0 +1,285 @@
+/* Finance - Financial Chart Components */
+
+.chart-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    padding: 24px;
+    gap: 12px;
+    text-align: center;
+}
+
+.chart-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 4px;
+    border-radius: 18px;
+    background: var(--metric-cash-bg);
+    color: var(--metric-cash);
+}
+
+.chart-empty-title {
+    color: var(--et-text);
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.chart-empty-description {
+    max-width: 340px;
+    margin: 0;
+    color: var(--et-text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.financial-chart {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    padding: 12px 0;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.chart-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--et-text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.chart-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.chart-income {
+    background: #059669;
+}
+
+.chart-expense {
+    background: #e11d48;
+}
+
+:root[data-theme="dark"] .chart-income {
+    background: #34d399;
+}
+
+:root[data-theme="dark"] .chart-expense {
+    background: #fb7185;
+}
+
+.chart-plot {
+    display: grid;
+    grid-template-columns:
+        repeat(var(--chart-months), minmax(76px, 1fr));
+    gap: 12px;
+    padding: 46px 16px 12px;
+    overflow-x: auto;
+}
+
+.chart-month {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.chart-bar-group {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    width: 100%;
+    height: 220px;
+    border-bottom: 1px solid var(--et-border);
+    background-image: linear-gradient(
+        to top,
+        var(--et-border) 1px,
+        transparent 1px
+    );
+    background-size: 100% 25%;
+}
+
+.chart-bar {
+    position: relative;
+    width: 32%;
+    max-width: 34px;
+    min-height: 2px;
+    border-radius: 5px 5px 0 0;
+    transition: opacity 160ms ease;
+    cursor: default;
+}
+
+.chart-bar:hover {
+    opacity: 0.85;
+}
+
+.chart-bar:focus-visible {
+    outline: 2px solid var(--et-primary);
+    outline-offset: 3px;
+}
+
+.chart-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    z-index: 10;
+    width: max-content;
+    max-width: 200px;
+    padding: 9px 12px;
+    border: 1px solid var(--et-border);
+    border-radius: 8px;
+    background: var(--et-surface);
+    color: var(--et-text);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%);
+}
+
+.chart-bar:hover .chart-tooltip,
+.chart-bar:focus-visible .chart-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.chart-month:first-child .chart-tooltip {
+    left: 0;
+    transform: none;
+}
+
+.chart-month:last-child:not(:first-child) .chart-tooltip {
+    right: 0;
+    left: auto;
+    transform: none;
+}
+
+.chart-month-label {
+    color: var(--et-text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+    .chart-empty-state {
+        min-height: 200px;
+        padding: 18px;
+    }
+
+    .chart-bar-group {
+        height: 180px;
+    }
+
+    .chart-legend {
+        gap: 16px;
+    }
+
+    .chart-plot {
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chart-bar {
+        transition: none;
+    }
+}
+
+
+/* Numerical chart axes */
+
+.financial-chart {
+    --chart-height: 220px;
+    gap: 14px;
+}
+
+.chart-currency {
+    color: var(--et-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.chart-frame {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    min-width: 0;
+}
+
+.chart-axis {
+    position: relative;
+    height: var(--chart-height);
+    margin-top: 46px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-right: 12px;
+}
+
+.chart-axis-label {
+    color: var(--et-text-muted);
+    font-size: 11px;
+    line-height: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.chart-plot {
+    gap: 0;
+    padding-left: 0;
+    padding-right: 12px;
+}
+
+.chart-bar-group {
+    height: var(--chart-height);
+    box-sizing: content-box;
+    background-image: linear-gradient(
+        to bottom,
+        var(--et-border) 1px,
+        transparent 1px
+    );
+    background-size: 100% 25%;
+}
+
+.chart-bar.chart-zero {
+    min-height: 0;
+    height: 0;
+    background: transparent;
+}
+
+@media (max-width: 767px) {
+    .financial-chart {
+        --chart-height: 180px;
+    }
+
+    .chart-frame {
+        grid-template-columns: 48px minmax(0, 1fr);
+    }
+
+    .chart-axis {
+        padding-right: 8px;
+    }
+
+    .chart-axis-label {
+        font-size: 10px;
+    }
+}

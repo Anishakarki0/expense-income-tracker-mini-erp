@@ -6,6 +6,10 @@ import frappe
 from frappe import _
 from frappe.utils import getdate
 
+from expense_tracker.role_policy import (
+    require_finalization_permission,
+)
+
 
 TRANSACTION_RULES = {
     "Expense Entry": {
@@ -67,6 +71,11 @@ def validate_transaction(doc):
         )
 
     if doc.is_new():
+        if doc.status != "Draft":
+            frappe.throw(
+                _("New transactions must begin as drafts.")
+            )
+
         doc.created_by_user = frappe.session.user
     else:
         previous = doc.get_doc_before_save()
@@ -76,3 +85,23 @@ def validate_transaction(doc):
 
         if doc.created_by_user != previous.created_by_user:
             frappe.throw(_("Transaction creator cannot be changed."))
+
+        if previous.status != "Draft":
+            frappe.throw(
+                _("Finalized transactions cannot be modified.")
+            )
+
+        if doc.status != previous.status:
+            require_finalization_permission()
+
+
+def validate_transaction_deletion(doc):
+    """Preserve finalized financial records."""
+
+    if doc.doctype not in TRANSACTION_RULES:
+        frappe.throw(_("Unsupported transaction type."))
+
+    if doc.status != "Draft":
+        frappe.throw(
+            _("Finalized transactions cannot be deleted.")
+        )

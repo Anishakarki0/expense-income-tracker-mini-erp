@@ -1,0 +1,166 @@
+/* Finance - Interactive Application Layout */
+
+.app-shell {
+    transition:
+        grid-template-columns var(--et-transition-slow);
+}
+
+.app-shell.is-collapsed {
+    grid-template-columns:
+        var(--et-sidebar-collapsed) minmax(0, 1fr);
+}
+
+.app-shell.is-collapsed .app-sidebar {
+    padding-inline: 12px;
+}
+
+.app-shell.is-collapsed .app-brand {
+    justify-content: center;
+    padding-inline: 0;
+}
+
+.app-shell.is-collapsed .brand-copy,
+.app-shell.is-collapsed .nav-label,
+.app-shell.is-collapsed .nav-text,
+.app-shell.is-collapsed .account-details {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.app-shell.is-collapsed .nav-item {
+    justify-content: center;
+    padding-inline: 0;
+}
+
+.app-shell.is-collapsed .nav-group {
+    margin-bottom: 18px;
+}
+
+.app-shell.is-collapsed .sidebar-account {
+    justify-content: center;
+    padding-inline: 0;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+.sidebar-overlay[hidden] {
+    display: none !important;
+}
+
+.icon-button {
+    transition:
+        background var(--et-transition),
+        color var(--et-transition),
+        border-color var(--et-transition);
+}
+
+:root[data-theme="dark"] .welcome-banner {
+    background:
+        linear-gradient(115deg, #1e293b, #312e81);
+}
+
+:root[data-theme="dark"] .app-sidebar {
+    border-right: 1px solid var(--et-border);
+}
+
+@media (max-width: 767px) {
+
+    .app-shell.is-interactive,
+    .app-shell.is-interactive.is-collapsed {
+        display: block;
+    }
+
+    .app-shell.is-interactive .app-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(280px, 85vw);
+        height: 100vh;
+        height: 100dvh;
+        padding: 24px 16px 16px;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition:
+            transform var(--et-transition-slow),
+            visibility var(--et-transition-slow);
+        z-index: 60;
+    }
+
+    .app-shell.is-interactive.is-mobile-open
+    .app-sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .app-shell.is-interactive .sidebar-navigation {
+        display: block;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .app-shell.is-interactive .nav-group {
+        margin-bottom: 24px;
+    }
+
+    .app-shell.is-interactive .nav-item {
+        min-width: 0;
+    }
+
+    .app-shell.is-interactive .sidebar-account {
+        display: flex;
+    }
+
+    .app-shell.is-interactive.is-mobile-open
+    .sidebar-overlay:not([hidden]) {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: rgba(15, 23, 42, 0.55);
+        z-index: 50;
+    }
+
+    body.is-drawer-open {
+        overflow: hidden;
+    }
+}
+
+
+/* Accessible mobile drawer close control */
+
+.drawer-close {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .app-shell.is-interactive .drawer-close {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: 28px;
+        right: 16px;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: var(--et-radius-md);
+        background: transparent;
+        color: #ffffff;
+    }
+
+    .drawer-close:hover {
+        background: var(--et-sidebar-hover);
+    }
+
+    .app-shell.is-interactive .app-brand {
+        padding-right: 40px;
+    }
+}
